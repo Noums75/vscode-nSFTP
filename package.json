@@ -2,8 +2,8 @@
   "name": "nsftp",
   "displayName": "nSFTP",
   "description": "%description%",
-  "version": "1.0.0",
-  "publisher": "Noums75",
+  "version": "1.0.1",
+  "publisher": "Noums",
   "author": "Noums",
   "repository": {
     "type": "git",

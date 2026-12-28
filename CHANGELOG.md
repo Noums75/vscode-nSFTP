@@ -1,5 +1,9 @@
 # Journal des versions
 
+## 1.0.1
+
+- Définir Noums comme auteur et éditeur (nouvel identifiant `Noums.nsftp`). Les profils et secrets de l’ancienne installation ne sont pas transférés automatiquement.
+
 ## 1.0.0
 
 - Ouverture de plusieurs dossiers SFTP dans l’Explorateur de VS Code et édition directe des fichiers.

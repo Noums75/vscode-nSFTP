@@ -11,6 +11,8 @@ Ouvrez plusieurs serveurs SFTP côte à côte dans l’Explorateur de VS Code. L
 
 ## Installer ou mettre à jour
 
+**Changement d’éditeur (1.0.1) :** nSFTP devient `Noums.nsftp` au lieu de `Noums75.nsftp`. VS Code le considère comme une nouvelle extension. Enregistrez vos modifications, déconnectez vos sessions et notez les paramètres de vos profils avant de désactiver l’ancienne extension et d’installer le nouveau VSIX. Les profils, empreintes SSH et secrets enregistrés dans l’ancien espace de stockage ne sont pas transférés automatiquement : recréez vos profils, vérifiez de nouveau les empreintes avec l’administrateur et saisissez vos secrets. Ne laissez pas les deux extensions actives en même temps. Supprimez l’ancienne seulement après avoir vérifié que la nouvelle fonctionne.
+
 1. Téléchargez le fichier `nsftp-X.Y.Z.vsix` dans les [Releases GitHub](https://github.com/Noums75/vscode-nSFTP/releases/latest).
 2. Dans VS Code **1.85 ou plus récent** sur Windows, macOS ou Linux, ouvrez **Extensions → … → Installer à partir d’un VSIX…**.
 3. Sélectionnez le fichier puis rechargez la fenêtre si VS Code le demande.
