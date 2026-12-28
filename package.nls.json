@@ -1,0 +1,14 @@
+{
+  "description": "Open SFTP folders in Explorer and edit remote files in place with SSH host verification, profiles and read-only access.",
+  "connect": "Connect",
+  "newProfile": "New Profile",
+  "disconnect": "Disconnect",
+  "refresh": "Refresh Explorer",
+  "toggleReadOnly": "Toggle Read-Only Mode",
+  "forgetSecret": "Forget Password or Passphrase",
+  "forgetHostKey": "Forget Host Key",
+  "removeProfile": "Remove Profile",
+  "welcome": "Open a remote folder directly in Explorer.\n[New SFTP profile](command:nsftp.newProfile)",
+  "remoteRoot": "Default absolute remote folder for new profiles.",
+  "maxFileSizeMB": "Maximum size of each file in MiB for reading and saving. Reconnect to apply."
+}

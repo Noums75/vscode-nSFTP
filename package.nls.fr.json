@@ -1,0 +1,14 @@
+{
+  "description": "Ouvrez vos dossiers SFTP dans l’Explorateur et modifiez les fichiers à distance avec vérification du serveur SSH, profils et mode lecture seule.",
+  "connect": "Se connecter",
+  "newProfile": "Nouveau profil",
+  "disconnect": "Se déconnecter",
+  "refresh": "Actualiser l’Explorateur",
+  "toggleReadOnly": "Basculer le mode lecture seule",
+  "forgetSecret": "Oublier le mot de passe ou la phrase secrète",
+  "forgetHostKey": "Oublier la clé d’hôte",
+  "removeProfile": "Supprimer le profil",
+  "welcome": "Ouvrez un dossier distant directement dans l’Explorateur.\n[Nouveau profil SFTP](command:nsftp.newProfile)",
+  "remoteRoot": "Chemin absolu du dossier distant proposé pour les nouveaux profils.",
+  "maxFileSizeMB": "Taille maximale de chaque fichier en Mio, en lecture et en écriture. Reconnectez-vous pour appliquer ce réglage."
+}

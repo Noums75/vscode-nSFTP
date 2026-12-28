@@ -1,0 +1,101 @@
+name: Build and release
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test on ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install OpenSSH SFTP subsystem if missing
+        if: runner.os == 'Linux'
+        run: |
+          if ! test -x /usr/lib/openssh/sftp-server; then
+            sudo apt-get update
+            sudo apt-get install -y openssh-sftp-server
+          fi
+      - run: npm ci --ignore-scripts
+      - run: npm run check
+      - run: npm test
+      - name: Build universal VSIX
+        if: runner.os == 'Linux'
+        run: npm run build
+      - name: Check package and prepare release assets
+        if: runner.os == 'Linux'
+        run: |
+          file="nsftp-$(node -p "require('./package.json').version").vsix"
+          unzip -tq "$file"
+          unzip -q "$file" -d "$RUNNER_TEMP/package"
+          cd "$RUNNER_TEMP/package/extension"
+          node -e "require('./out/session'); require('./out/files')"
+          cd "$GITHUB_WORKSPACE"
+          mkdir release
+          cp "$file" scripts/install-nsftp.cjs release/
+          cd release
+          sha256sum "$file" install-nsftp.cjs > SHA256SUMS
+      - name: Upload VSIX, installer and checksums
+        if: runner.os == 'Linux'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nsftp-vsix
+          path: release/
+          if-no-files-found: error
+
+  release:
+    name: Publish stable GitHub release
+    needs: test
+    if: github.event_name != 'pull_request' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency: nsftp-stable-release
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: nsftp-vsix
+          path: release
+      - name: Publish once per stable version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          if [[ ! "$version" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
+            echo "Not a stable semantic version: $version"
+            exit 1
+          fi
+          tag="v$version"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release $tag already exists, leaving it unchanged."
+            exit 0
+          fi
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" >/dev/null 2>&1; then
+            echo "Tag $tag already exists without a release. Check its target before publishing."
+            exit 1
+          fi
+          (cd release && sha256sum -c SHA256SUMS)
+          gh release create "$tag" "release/nsftp-$version.vsix" release/SHA256SUMS release/install-nsftp.cjs \
+            --target "$GITHUB_SHA" --title "nSFTP $tag" \
+            --notes 'Téléchargez le fichier VSIX puis sélectionnez **Extensions → … → Installer à partir d’un VSIX…** dans VS Code. [Guide d’installation](https://github.com/Noums75/vscode-nSFTP#installer-ou-mettre-à-jour)' \
+            --generate-notes
