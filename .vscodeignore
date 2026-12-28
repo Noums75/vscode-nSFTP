@@ -6,6 +6,7 @@ assets/*.svg
 src/**
 test/**
 scripts/**
+!scripts/install-nsftp.cjs
 tsconfig.json
 *.vsix
 SHA256SUMS

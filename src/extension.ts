@@ -1,4 +1,5 @@
 import * as vscode from 'vscode';
+import { registerUpdates } from './updates';
 import { status } from './files';
 import { mountUri, Provider, scheme } from './provider';
 import { authentication, createProfile, hostKey, required, secretKey, UserError, verifyHost } from './profiles';
@@ -278,4 +279,5 @@ export function activate(context: vscode.ExtensionContext) {
       commands.registerCommand('nsftp.' + name, item => explorer.run(async () => action(item)))),
   );
   void explorer.run(() => explorer.resume());
+  registerUpdates(context, vscode);
 }

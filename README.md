@@ -19,6 +19,18 @@ Ouvrez plusieurs serveurs SFTP côte à côte dans l’Explorateur de VS Code. L
 
 Vous pouvez aussi télécharger `install-nsftp.cjs` depuis la même release et lancer `node install-nsftp.cjs`. Cet installateur autonome demande Node.js 22 ou plus récent et la commande `code` dans le PATH. Il récupère la dernière version stable depuis GitHub, vérifie le VSIX avec `SHA256SUMS`, lance la commande d’installation de VS Code puis retire les fichiers temporaires. Relancez-le pour mettre à jour l’extension.
 
+### Mises à jour automatiques
+
+**À partir de la version 1.1.0, les mises à jour sont activées par défaut.** Si vous utilisez la version 1.0.0 ou 1.0.1, installez une fois le nouveau VSIX en suivant les étapes ci-dessus.
+
+nSFTP recherche la dernière version stable sur GitHub quelques secondes après le démarrage de VS Code, puis toutes les heures. Si une version plus récente est disponible, nSFTP vérifie la somme SHA-256, l’identifiant `Noums.nsftp` et la version du paquet avant de l’installer. Une notification vous propose de recharger la fenêtre. Vous pouvez d’abord enregistrer vos fichiers et terminer vos sessions SFTP.
+
+- **Pour désactiver les vérifications et installations automatiques**, ouvrez les paramètres utilisateur, recherchez `nsftp.updates.autoUpdate` et décochez **Auto Update**. Le changement prend effet immédiatement.
+- **Pour vérifier maintenant**, lancez **nSFTP : Rechercher des mises à jour**. Si les mises à jour automatiques sont désactivées, une confirmation précède l’installation.
+- **Case Auto Update de VS Code**. VS Code épingle généralement les installations par VSIX. Après chaque installation, nSFTP utilise la commande de VS Code pour activer cette case uniquement si la version est identifiée comme épinglée dans le profil courant et si les réglages globaux le permettent. Cette commande dépend de la version de VS Code. Le réglage global reste inchangé.
+
+La case de la fiche Extensions concerne le Marketplace. Utilisez `nsftp.updates.autoUpdate` pour contrôler les mises à jour GitHub, qui fonctionnent indépendamment de cette case. Elles nécessitent un accès HTTPS à GitHub et à ses serveurs de téléchargement. Aucune information de connexion SFTP n’est envoyée à GitHub.
+
 ## Première connexion
 
 1. Dans l’Explorateur, développez **nSFTP** et cliquez sur **+**. Vous pouvez aussi chercher **nSFTP : Nouveau profil** dans la palette de commandes.
@@ -79,6 +91,8 @@ Le workflow peut aussi être lancé manuellement depuis **Actions → Build and 
 ## English quick start
 
 Download the VSIX from [GitHub Releases](https://github.com/Noums75/vscode-nSFTP/releases/latest), then choose **Extensions → … → Install from VSIX…**. In Explorer, click **+** under **nSFTP**. Enter the SSH host, port, user and remote root. Choose password, private key or SSH agent, then select read-only or read/write access. Verify the SHA-256 fingerprint with your server administrator before trusting the host.
+
+From 1.1.0, nSFTP checks GitHub at startup and hourly and automatically installs verified stable releases. Reload when convenient. Turn off `nsftp.updates.autoUpdate` in User Settings to stop background checks, or run **nSFTP: Check for Updates** manually. Older versions require a one-time VSIX installation.
 
 Open files in the mounted folder and save as usual. Saving changes the server immediately. Use **nSFTP: Refresh Explorer** to see external changes. Remote deletions are permanent. Password storage is optional and uses VS Code SecretStorage.
 

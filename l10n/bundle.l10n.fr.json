@@ -63,5 +63,13 @@
   "Use once": "Utiliser une seule fois",
   "Remember in VS Code SecretStorage": "Enregistrer dans le stockage sécurisé de VS Code",
   "Save this secret after successful sign-in?": "Enregistrer ce secret après une connexion réussie ?",
-  "Cannot unlock the key. Check your passphrase.": "Impossible de déverrouiller la clé. Vérifiez votre phrase secrète."
+  "Cannot unlock the key. Check your passphrase.": "Impossible de déverrouiller la clé. Vérifiez votre phrase secrète.",
+  "Reload now": "Recharger maintenant",
+  "nSFTP {0} is installed. Reload VS Code to use it.": "nSFTP {0} est installée. Rechargez VS Code pour utiliser cette version.",
+  "Another window is checking for nSFTP updates.": "Une autre fenêtre recherche déjà les mises à jour de nSFTP.",
+  "nSFTP is up to date.": "nSFTP est à jour.",
+  "Install": "Installer",
+  "Install nSFTP {0}?": "Installer nSFTP {0} ?",
+  "nSFTP update failed. See the GitHub releases page.": "La mise à jour de nSFTP a échoué. Consultez les versions publiées sur GitHub.",
+  "Releases": "Versions publiées"
 }

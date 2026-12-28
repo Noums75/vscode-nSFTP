@@ -45,7 +45,7 @@ jobs:
           unzip -tq "$file"
           unzip -q "$file" -d "$RUNNER_TEMP/package"
           cd "$RUNNER_TEMP/package/extension"
-          node -e "require('./out/session'); require('./out/files')"
+          node -e "require('./out/session'); require('./out/files'); require('./out/updates')"
           cd "$GITHUB_WORKSPACE"
           mkdir release
           cp "$file" scripts/install-nsftp.cjs release/

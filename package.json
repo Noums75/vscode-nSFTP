@@ -2,7 +2,7 @@
   "name": "nsftp",
   "displayName": "nSFTP",
   "description": "%description%",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "publisher": "Noums",
   "author": "Noums",
   "repository": {
@@ -38,7 +38,8 @@
     }
   },
   "activationEvents": [
-    "onFileSystem:nsftp"
+    "onFileSystem:nsftp",
+    "onStartupFinished"
   ],
   "main": "./out/extension.js",
   "l10n": "./l10n",
@@ -51,14 +52,17 @@
     "build": "vsce package"
   },
   "dependencies": {
-    "ssh2": "2.0.0"
+    "ssh2": "2.0.0",
+    "yauzl": "3.4.0"
   },
   "devDependencies": {
     "@types/node": "^22.15.0",
     "@types/ssh2": "1.15.6",
     "@types/vscode": "1.85.0",
     "@vscode/vsce": "4.1.1",
-    "typescript": "5.9.3"
+    "typescript": "5.9.3",
+    "@types/yauzl": "3.4.0",
+    "yazl": "2.5.1"
   },
   "contributes": {
     "commands": [
@@ -109,6 +113,12 @@
         "category": "nSFTP",
         "title": "%removeProfile%",
         "icon": "$(trash)"
+      },
+      {
+        "command": "nsftp.checkForUpdates",
+        "category": "nSFTP",
+        "title": "%checkForUpdates%",
+        "icon": "$(cloud-download)"
       }
     ],
     "views": {
@@ -188,6 +198,12 @@
           "default": 32,
           "scope": "application",
           "description": "%maxFileSizeMB%"
+        },
+        "nsftp.updates.autoUpdate": {
+          "type": "boolean",
+          "default": true,
+          "scope": "application",
+          "description": "%autoUpdate%"
         }
       }
     }

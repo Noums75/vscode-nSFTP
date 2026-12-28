@@ -23,6 +23,7 @@ function environment(t) {
   const state = new Map();
   const context = {
     subscriptions: [],
+    extension: { packageJSON: manifest },
     secrets: { get: key => secrets.get(key), store: (k, v) => secrets.set(k, v), delete: k => secrets.delete(k) },
     globalState: {
       get: key => state.get(key), keys: () => [...state.keys()],
@@ -30,6 +31,7 @@ function environment(t) {
     },
   };
   const api = {
+    ExtensionMode: { Production: 1 },
     CancellationError: class extends Error {},
     EventEmitter: class { fire(data) { if (data) events.push(...data); } dispose() {} },
     TreeItem: class {}, ThemeIcon: class {},
@@ -53,6 +55,7 @@ function environment(t) {
     workspace: {
       workspaceFolders: folders, textDocuments: [],
       getConfiguration: () => ({ get: (_, defaultValue) => defaultValue }),
+      onDidChangeConfiguration: () => disposable,
       onDidChangeWorkspaceFolders: handler => { onChange = handler; return disposable; },
       registerFileSystemProvider: (_, value) => { provider = value; return disposable; },
       updateWorkspaceFolders: (start, count, ...added) => {

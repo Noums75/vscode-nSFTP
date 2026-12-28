@@ -10,5 +10,7 @@
   "removeProfile": "Remove Profile",
   "welcome": "Open a remote folder directly in Explorer.\n[New SFTP profile](command:nsftp.newProfile)",
   "remoteRoot": "Default absolute remote folder for new profiles.",
-  "maxFileSizeMB": "Maximum size of each file in MiB for reading and saving. Reconnect to apply."
+  "maxFileSizeMB": "Maximum size of each file in MiB for reading and saving. Reconnect to apply.",
+  "checkForUpdates": "Check for Updates",
+  "autoUpdate": "Automatically check GitHub for stable nSFTP updates at startup and every hour. Verify and install newer releases, then prompt to reload VS Code."
 }

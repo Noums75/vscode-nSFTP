@@ -10,5 +10,7 @@
   "removeProfile": "Supprimer le profil",
   "welcome": "Ouvrez un dossier distant directement dans l’Explorateur.\n[Nouveau profil SFTP](command:nsftp.newProfile)",
   "remoteRoot": "Chemin absolu du dossier distant proposé pour les nouveaux profils.",
-  "maxFileSizeMB": "Taille maximale de chaque fichier en Mio, en lecture et en écriture. Reconnectez-vous pour appliquer ce réglage."
+  "maxFileSizeMB": "Taille maximale de chaque fichier en Mio, en lecture et en écriture. Reconnectez-vous pour appliquer ce réglage.",
+  "checkForUpdates": "Rechercher des mises à jour",
+  "autoUpdate": "Rechercher les versions stables de nSFTP sur GitHub au démarrage puis toutes les heures. Vérifier et installer automatiquement les nouvelles versions, puis proposer de recharger VS Code."
 }
